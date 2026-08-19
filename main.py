@@ -1,5 +1,6 @@
+import os
 import tkinter as tk
-from tkinter import filedialog, messagebox
+from tkinter import filedialog, messagebox, ttk
 
 from PIL import Image, ImageTk
 
@@ -17,7 +18,7 @@ class NegativeConverter:
         # =================================================
 
         self.root.title(
-            "Negative → Positive Studio v2.1"
+            "Negative → Positive Studio v2.2"
         )
 
         self.root.geometry(
@@ -30,7 +31,7 @@ class NegativeConverter:
         )
 
         # =================================================
-        # VARIABLES
+        # IMAGE DATA
         # =================================================
 
         self.image_path = None
@@ -41,7 +42,10 @@ class NegativeConverter:
         self.original_tk = None
         self.converted_tk = None
 
-        # Slider variables
+        # =================================================
+        # V2.1 CONTROLS
+        # =================================================
+
         self.brightness = tk.IntVar(
             value=0
         )
@@ -62,14 +66,10 @@ class NegativeConverter:
             value=True
         )
 
-        # =================================================
-        # BUILD GUI
-        # =================================================
-
         self.create_ui()
 
     # =====================================================
-    # CREATE GUI
+    # GUI
     # =====================================================
 
     def create_ui(self):
@@ -78,23 +78,19 @@ class NegativeConverter:
         # TITLE
         # -------------------------------------------------
 
-        title = tk.Label(
+        tk.Label(
             self.root,
             text="NEGATIVE → POSITIVE STUDIO",
             font=("Arial", 26, "bold")
-        )
-
-        title.pack(
+        ).pack(
             pady=(15, 3)
         )
 
-        subtitle = tk.Label(
+        tk.Label(
             self.root,
-            text="Film Negative Restoration & Enhancement",
+            text="Batch Negative Conversion Studio v2.2",
             font=("Arial", 11)
-        )
-
-        subtitle.pack(
+        ).pack(
             pady=(0, 10)
         )
 
@@ -102,12 +98,12 @@ class NegativeConverter:
         # PREVIEW
         # -------------------------------------------------
 
-        preview_frame = tk.Frame(
+        preview = tk.Frame(
             self.root,
             bg="#202020"
         )
 
-        preview_frame.pack(
+        preview.pack(
             fill="both",
             expand=True,
             padx=15,
@@ -115,15 +111,15 @@ class NegativeConverter:
         )
 
         # =================================================
-        # LEFT
+        # LEFT - NEGATIVE
         # =================================================
 
-        left_frame = tk.Frame(
-            preview_frame,
+        left = tk.Frame(
+            preview,
             bg="#202020"
         )
 
-        left_frame.pack(
+        left.pack(
             side="left",
             fill="both",
             expand=True,
@@ -132,21 +128,20 @@ class NegativeConverter:
         )
 
         tk.Label(
-            left_frame,
+            left,
             text="NEGATIVE",
             fg="white",
             bg="#202020",
             font=("Arial", 14, "bold")
         ).pack(
-            pady=(0, 8)
+            pady=8
         )
 
         self.original_label = tk.Label(
-            left_frame,
+            left,
             text="No image selected",
             fg="#888888",
-            bg="#101010",
-            font=("Arial", 12)
+            bg="#101010"
         )
 
         self.original_label.pack(
@@ -155,15 +150,15 @@ class NegativeConverter:
         )
 
         # =================================================
-        # RIGHT
+        # RIGHT - POSITIVE
         # =================================================
 
-        right_frame = tk.Frame(
-            preview_frame,
+        right = tk.Frame(
+            preview,
             bg="#202020"
         )
 
-        right_frame.pack(
+        right.pack(
             side="right",
             fill="both",
             expand=True,
@@ -172,21 +167,20 @@ class NegativeConverter:
         )
 
         tk.Label(
-            right_frame,
+            right,
             text="POSITIVE",
             fg="white",
             bg="#202020",
             font=("Arial", 14, "bold")
         ).pack(
-            pady=(0, 8)
+            pady=8
         )
 
         self.converted_label = tk.Label(
-            right_frame,
+            right,
             text="Converted image will appear here",
             fg="#888888",
-            bg="#101010",
-            font=("Arial", 12)
+            bg="#101010"
         )
 
         self.converted_label.pack(
@@ -204,8 +198,7 @@ class NegativeConverter:
 
         controls.pack(
             fill="x",
-            padx=30,
-            pady=5
+            padx=25
         )
 
         # -------------------------------------------------
@@ -227,7 +220,7 @@ class NegativeConverter:
             to=100,
             orient="horizontal",
             variable=self.brightness,
-            length=180,
+            length=170,
             command=self.update_preview
         ).grid(
             row=0,
@@ -255,7 +248,7 @@ class NegativeConverter:
             resolution=0.05,
             orient="horizontal",
             variable=self.contrast,
-            length=180,
+            length=170,
             command=self.update_preview
         ).grid(
             row=0,
@@ -283,7 +276,7 @@ class NegativeConverter:
             resolution=0.05,
             orient="horizontal",
             variable=self.saturation,
-            length=180,
+            length=170,
             command=self.update_preview
         ).grid(
             row=1,
@@ -311,7 +304,7 @@ class NegativeConverter:
             resolution=0.1,
             orient="horizontal",
             variable=self.sharpness,
-            length=180,
+            length=170,
             command=self.update_preview
         ).grid(
             row=1,
@@ -336,23 +329,59 @@ class NegativeConverter:
         )
 
         # =================================================
-        # BUTTONS
+        # PROGRESS AREA
         # =================================================
 
-        button_frame = tk.Frame(
+        progress_frame = tk.Frame(
             self.root
         )
 
-        button_frame.pack(
+        progress_frame.pack(
+            fill="x",
+            padx=30,
+            pady=5
+        )
+
+        self.status_label = tk.Label(
+            progress_frame,
+            text="Ready",
+            font=("Arial", 10)
+        )
+
+        self.status_label.pack()
+
+        self.progress = ttk.Progressbar(
+            progress_frame,
+            orient="horizontal",
+            mode="determinate"
+        )
+
+        self.progress.pack(
+            fill="x",
+            pady=5
+        )
+
+        # =================================================
+        # BUTTONS
+        # =================================================
+
+        buttons = tk.Frame(
+            self.root
+        )
+
+        buttons.pack(
             pady=10
         )
 
-        # Select
+        # -------------------------------------------------
+        # Select single image
+        # -------------------------------------------------
+
         tk.Button(
-            button_frame,
+            buttons,
             text="📷 Select Negative",
-            font=("Arial", 12, "bold"),
-            padx=20,
+            font=("Arial", 11, "bold"),
+            padx=18,
             pady=10,
             command=self.select_image
         ).pack(
@@ -360,38 +389,15 @@ class NegativeConverter:
             padx=5
         )
 
-        # Auto Enhance
-        tk.Button(
-            button_frame,
-            text="✨ Auto Enhance",
-            font=("Arial", 12, "bold"),
-            padx=20,
-            pady=10,
-            command=self.auto_enhance_image
-        ).pack(
-            side="left",
-            padx=5
-        )
+        # -------------------------------------------------
+        # Save single image
+        # -------------------------------------------------
 
-        # Reset
         tk.Button(
-            button_frame,
-            text="↻ Reset",
-            font=("Arial", 12, "bold"),
-            padx=20,
-            pady=10,
-            command=self.reset_controls
-        ).pack(
-            side="left",
-            padx=5
-        )
-
-        # Save
-        tk.Button(
-            button_frame,
+            buttons,
             text="💾 Save Positive",
-            font=("Arial", 12, "bold"),
-            padx=20,
+            font=("Arial", 11, "bold"),
+            padx=18,
             pady=10,
             command=self.save_image
         ).pack(
@@ -399,8 +405,56 @@ class NegativeConverter:
             padx=5
         )
 
+        # -------------------------------------------------
+        # Select folder
+        # -------------------------------------------------
+
+        tk.Button(
+            buttons,
+            text="📁 Select Folder",
+            font=("Arial", 11, "bold"),
+            padx=18,
+            pady=10,
+            command=self.select_folder
+        ).pack(
+            side="left",
+            padx=5
+        )
+
+        # -------------------------------------------------
+        # Convert folder
+        # -------------------------------------------------
+
+        tk.Button(
+            buttons,
+            text="⚡ Convert All",
+            font=("Arial", 11, "bold"),
+            padx=18,
+            pady=10,
+            command=self.convert_folder
+        ).pack(
+            side="left",
+            padx=5
+        )
+
+        # -------------------------------------------------
+        # Reset
+        # -------------------------------------------------
+
+        tk.Button(
+            buttons,
+            text="↻ Reset",
+            font=("Arial", 11, "bold"),
+            padx=18,
+            pady=10,
+            command=self.reset
+        ).pack(
+            side="left",
+            padx=5
+        )
+
     # =====================================================
-    # SELECT IMAGE
+    # SELECT SINGLE IMAGE
     # =====================================================
 
     def select_image(self):
@@ -436,6 +490,10 @@ class NegativeConverter:
 
             self.update_preview()
 
+            self.status_label.config(
+                text="Single image loaded"
+            )
+
         except Exception as error:
 
             messagebox.showerror(
@@ -444,7 +502,7 @@ class NegativeConverter:
             )
 
     # =====================================================
-    # UPDATE PREVIEW
+    # UPDATE SINGLE IMAGE PREVIEW
     # =====================================================
 
     def update_preview(self, value=None):
@@ -490,7 +548,7 @@ class NegativeConverter:
         image = self.original_image.copy()
 
         image.thumbnail(
-            (520, 400),
+            (550, 400),
             Image.Resampling.LANCZOS
         )
 
@@ -515,7 +573,7 @@ class NegativeConverter:
         image = self.converted_image.copy()
 
         image.thumbnail(
-            (520, 400),
+            (550, 400),
             Image.Resampling.LANCZOS
         )
 
@@ -529,72 +587,7 @@ class NegativeConverter:
         )
 
     # =====================================================
-    # AUTO ENHANCE BUTTON
-    # =====================================================
-
-    def auto_enhance_image(self):
-
-        if self.image_path is None:
-
-            messagebox.showwarning(
-                "No Image",
-                "Please select a negative image first."
-            )
-
-            return
-
-        self.brightness.set(
-            0
-        )
-
-        self.contrast.set(
-            1.0
-        )
-
-        self.saturation.set(
-            1.0
-        )
-
-        self.sharpness.set(
-            1.5
-        )
-
-        self.auto_enhance.set(
-            True
-        )
-
-        self.update_preview()
-
-    # =====================================================
-    # RESET
-    # =====================================================
-
-    def reset_controls(self):
-
-        self.brightness.set(
-            0
-        )
-
-        self.contrast.set(
-            1.0
-        )
-
-        self.saturation.set(
-            1.0
-        )
-
-        self.sharpness.set(
-            1.0
-        )
-
-        self.auto_enhance.set(
-            True
-        )
-
-        self.update_preview()
-
-    # =====================================================
-    # SAVE
+    # SAVE SINGLE IMAGE
     # =====================================================
 
     def save_image(self):
@@ -603,7 +596,7 @@ class NegativeConverter:
 
             messagebox.showwarning(
                 "No Image",
-                "Please select and convert an image first."
+                "Please convert an image first."
             )
 
             return
@@ -622,6 +615,10 @@ class NegativeConverter:
                 (
                     "PNG Image",
                     "*.png"
+                ),
+                (
+                    "TIFF Image",
+                    "*.tiff"
                 )
             ]
         )
@@ -637,15 +634,24 @@ class NegativeConverter:
 
                 self.converted_image.save(
                     file_path,
-                    format="PNG"
+                    "PNG"
+                )
+
+            elif file_path.lower().endswith(
+                ".tiff"
+            ):
+
+                self.converted_image.save(
+                    file_path,
+                    "TIFF"
                 )
 
             else:
 
                 self.converted_image.save(
                     file_path,
-                    format="JPEG",
-                    quality=95
+                    "JPEG",
+                    quality=98
                 )
 
             messagebox.showinfo(
@@ -660,6 +666,284 @@ class NegativeConverter:
                 "Save Error",
                 str(error)
             )
+
+    # =====================================================
+    # SELECT FOLDER
+    # =====================================================
+
+    def select_folder(self):
+
+        folder = filedialog.askdirectory(
+            title="Select Folder Containing Negatives"
+        )
+
+        if not folder:
+            return
+
+        self.batch_folder = folder
+
+        self.status_label.config(
+            text="Folder selected: "
+            + folder
+        )
+
+    # =====================================================
+    # CONVERT FOLDER
+    # =====================================================
+
+    def convert_folder(self):
+
+        if not hasattr(
+            self,
+            "batch_folder"
+        ):
+
+            messagebox.showwarning(
+                "No Folder",
+                "Please select a folder first."
+            )
+
+            return
+
+        folder = self.batch_folder
+
+        supported_extensions = (
+            ".jpg",
+            ".jpeg",
+            ".png",
+            ".bmp",
+            ".tif",
+            ".tiff"
+        )
+
+        files = []
+
+        for filename in os.listdir(folder):
+
+            full_path = os.path.join(
+                folder,
+                filename
+            )
+
+            if not os.path.isfile(
+                full_path
+            ):
+                continue
+
+            if filename.lower().endswith(
+                supported_extensions
+            ):
+
+                files.append(
+                    full_path
+                )
+
+        # -------------------------------------------------
+        # No images
+        # -------------------------------------------------
+
+        if not files:
+
+            messagebox.showwarning(
+                "No Images",
+                "No supported image files were found."
+            )
+
+            return
+
+        # -------------------------------------------------
+        # Confirm
+        # -------------------------------------------------
+
+        answer = messagebox.askyesno(
+
+            "Convert Images",
+
+            f"Found {len(files)} image(s).\n\n"
+            "Convert all of them?"
+        )
+
+        if not answer:
+            return
+
+        # -------------------------------------------------
+        # Create output folder
+        # -------------------------------------------------
+
+        output_folder = os.path.join(
+            folder,
+            "Converted"
+        )
+
+        os.makedirs(
+            output_folder,
+            exist_ok=True
+        )
+
+        # -------------------------------------------------
+        # Progress
+        # -------------------------------------------------
+
+        total = len(files)
+
+        self.progress["maximum"] = total
+
+        self.progress["value"] = 0
+
+        successful = 0
+
+        failed = []
+
+        # -------------------------------------------------
+        # Process
+        # -------------------------------------------------
+
+        for index, input_path in enumerate(
+            files,
+            start=1
+        ):
+
+            filename = os.path.basename(
+                input_path
+            )
+
+            self.status_label.config(
+                text=f"Converting {index}/{total}: {filename}"
+            )
+
+            self.root.update_idletasks()
+
+            try:
+
+                # Convert using current v2.1 settings
+                converted = convert_negative(
+
+                    input_path,
+
+                    brightness=self.brightness.get(),
+
+                    contrast=self.contrast.get(),
+
+                    saturation=self.saturation.get(),
+
+                    sharpness=self.sharpness.get(),
+
+                    auto_enhance=self.auto_enhance.get()
+                )
+
+                # -------------------------------------------------
+                # Output filename
+                # -------------------------------------------------
+
+                name, _ = os.path.splitext(
+                    filename
+                )
+
+                output_path = os.path.join(
+                    output_folder,
+                    name + "_positive.jpg"
+                )
+
+                # -------------------------------------------------
+                # Save
+                # -------------------------------------------------
+
+                converted.save(
+                    output_path,
+                    "JPEG",
+                    quality=98
+                )
+
+                successful += 1
+
+            except Exception as error:
+
+                failed.append(
+                    f"{filename}: {error}"
+                )
+
+            # Update progress
+            self.progress["value"] = index
+
+            self.root.update_idletasks()
+
+        # =================================================
+        # COMPLETE
+        # =================================================
+
+        self.status_label.config(
+            text=f"Completed: {successful}/{total}"
+        )
+
+        # -------------------------------------------------
+        # Result message
+        # -------------------------------------------------
+
+        if failed:
+
+            failure_text = "\n".join(
+                failed[:10]
+            )
+
+            if len(failed) > 10:
+
+                failure_text += (
+                    "\n...and more."
+                )
+
+            messagebox.showwarning(
+
+                "Batch Conversion Complete",
+
+                f"Successfully converted: "
+                f"{successful}\n"
+
+                f"Failed: "
+                f"{len(failed)}\n\n"
+
+                f"Output folder:\n"
+                f"{output_folder}\n\n"
+
+                f"Failures:\n"
+                f"{failure_text}"
+            )
+
+        else:
+
+            messagebox.showinfo(
+
+                "Batch Conversion Complete",
+
+                f"Successfully converted "
+                f"{successful} image(s).\n\n"
+
+                f"Output folder:\n"
+                f"{output_folder}"
+            )
+
+    # =====================================================
+    # RESET
+    # =====================================================
+
+    def reset(self):
+
+        self.brightness.set(0)
+
+        self.contrast.set(1.0)
+
+        self.saturation.set(1.0)
+
+        self.sharpness.set(1.0)
+
+        self.auto_enhance.set(True)
+
+        self.progress["value"] = 0
+
+        self.status_label.config(
+            text="Ready"
+        )
+
+        self.update_preview()
 
 
 # =========================================================
