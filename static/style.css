@@ -381,6 +381,78 @@ button:active {
 }
 
 
+.batch-result {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 12px 0;
+
+    border-bottom: 1px solid #333;
+
+}
+
+
+.batch-result:last-child {
+
+    border-bottom: none;
+
+}
+
+
+.result-name {
+
+    min-width: 0;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+
+}
+
+
+.result-download {
+
+    flex: 0 0 auto;
+
+    padding: 9px 12px;
+
+    border-radius: 8px;
+
+    background: #4a4a4a;
+
+    color: white;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+}
+
+
+.result-download:active {
+
+    background: #666;
+
+}
+
+
+.error-text {
+
+    color: #ff8f8f;
+
+    font-size: 14px;
+
+}
+
+
 /* ================================================= */
 /* PROGRESS */
 /* ================================================= */
@@ -506,6 +578,24 @@ button:active {
     .slider-row {
 
         grid-template-columns: 90px 1fr 40px;
+
+    }
+
+
+    .batch-result {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+
+    }
+
+
+    .result-download {
+
+        width: 100%;
+
+        text-align: center;
 
     }
 

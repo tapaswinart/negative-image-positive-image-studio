@@ -17,7 +17,7 @@
 
     <link
         rel="stylesheet"
-        href="{{ url_for('static', filename='style.css') }}"
+        href="{{ url_for('static', filename='style.css', v='2') }}"
     >
 
 </head>
@@ -938,21 +938,50 @@ async function convertBatch() {
                         "div"
                     );
 
+                div.className =
+                    "batch-result";
+
 
                 if (item.success) {
 
-                    div.textContent =
-                        "✅ "
-                        + item.name
-                        + " converted";
+                    div.innerHTML = `
+
+                        <div class="result-name">
+
+                            ✅ ${item.name}
+
+                        </div>
+
+                        <a
+                            class="result-download"
+                            href="${item.download_url}"
+                            download
+                        >
+
+                            💾 Download
+
+                        </a>
+
+                    `;
 
                 }
                 else {
 
-                    div.textContent =
-                        "❌ "
-                        + item.name
-                        + " failed";
+                    div.innerHTML = `
+
+                        <div class="result-name">
+
+                            ❌ ${item.name}
+
+                        </div>
+
+                        <div class="error-text">
+
+                            ${item.error}
+
+                        </div>
+
+                    `;
 
                 }
 

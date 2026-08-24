@@ -190,9 +190,7 @@ def convert():
 )
 def batch():
 
-    files = request.files.getlist(
-        "images"
-    )
+    files = request.files.getlist("images")
 
     if not files:
 
@@ -243,9 +241,7 @@ def batch():
         if not file.filename:
             continue
 
-        unique_id = str(
-            uuid.uuid4()
-        )
+        unique_id = str(uuid.uuid4())
 
         extension = os.path.splitext(
             file.filename
@@ -256,23 +252,17 @@ def batch():
             unique_id + extension
         )
 
-        output_name = (
-            os.path.splitext(
-                file.filename
-            )[0]
-            + "_positive.jpg"
-        )
+        output_filename = unique_id + "_positive.jpg"
 
         output_path = os.path.join(
             OUTPUT_FOLDER,
-            unique_id + "_positive.jpg"
+            output_filename
         )
 
         try:
 
-            file.save(
-                input_path
-            )
+            # Save original upload
+            file.save(input_path)
 
             converted = convert_negative(
 
@@ -295,20 +285,27 @@ def batch():
                 quality=98
             )
 
-            results.append({
-                "name": file.filename,
-                "output": output_path,
-                "success": True
-            })
-
+            # Remove uploaded negative
             try:
-                os.remove(
-                    input_path
-                )
+                os.remove(input_path)
             except OSError:
                 pass
 
+            results.append({
+                "name": file.filename,
+                "success": True,
+                "download_url": "/download/" + output_filename
+            })
+
         except Exception as error:
+
+            # Cleanup input if conversion fails
+            if os.path.exists(input_path):
+
+                try:
+                    os.remove(input_path)
+                except OSError:
+                    pass
 
             results.append({
                 "name": file.filename,
