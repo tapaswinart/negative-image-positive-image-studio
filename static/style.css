@@ -1,0 +1,512 @@
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+
+    margin: 0;
+
+    background: #101010;
+
+    color: white;
+
+    font-family: Arial, sans-serif;
+
+}
+
+
+.container {
+
+    width: 100%;
+
+    max-width: 700px;
+
+    margin: auto;
+
+    padding: 20px 15px 40px;
+
+}
+
+
+header {
+
+    text-align: center;
+
+    margin-bottom: 20px;
+
+}
+
+
+header h1 {
+
+    margin-bottom: 5px;
+
+    font-size: 30px;
+
+}
+
+
+header p {
+
+    margin-top: 0;
+
+    color: #999;
+
+}
+
+
+/* ================================================= */
+/* TABS */
+/* ================================================= */
+
+.tabs {
+
+    display: flex;
+
+    gap: 8px;
+
+    margin-bottom: 15px;
+
+}
+
+
+.tab {
+
+    flex: 1;
+
+    background: #222;
+
+    color: #aaa;
+
+    border: none;
+
+    border-radius: 12px;
+
+    padding: 13px;
+
+    font-weight: bold;
+
+}
+
+
+.tab.active {
+
+    background: #444;
+
+    color: white;
+
+}
+
+
+/* ================================================= */
+/* CARD */
+/* ================================================= */
+
+.card {
+
+    background: #1d1d1d;
+
+    border-radius: 16px;
+
+    padding: 18px;
+
+    margin-bottom: 15px;
+
+}
+
+
+/* ================================================= */
+/* UPLOAD */
+/* ================================================= */
+
+.upload-area {
+
+    min-height: 160px;
+
+    border: 2px dashed #666;
+
+    border-radius: 14px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    cursor: pointer;
+
+    text-align: center;
+
+}
+
+
+.camera-icon {
+
+    font-size: 48px;
+
+    margin-bottom: 10px;
+
+}
+
+
+.upload-area span {
+
+    color: #999;
+
+    margin-top: 6px;
+
+}
+
+
+input[type="file"] {
+
+    display: none;
+
+}
+
+
+.filename {
+
+    text-align: center;
+
+    color: #999;
+
+    margin-top: 12px;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+
+}
+
+
+/* ================================================= */
+/* PREVIEW */
+/* ================================================= */
+
+.preview-area {
+
+    display: none;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 10px;
+
+    margin-bottom: 15px;
+
+}
+
+
+.preview-box {
+
+    background: #1d1d1d;
+
+    padding: 10px;
+
+    border-radius: 14px;
+
+    text-align: center;
+
+}
+
+
+.preview-box h3 {
+
+    margin-top: 0;
+
+    font-size: 14px;
+
+}
+
+
+.preview-box img {
+
+    width: 100%;
+
+    max-height: 350px;
+
+    object-fit: contain;
+
+    border-radius: 8px;
+
+    background: #000;
+
+}
+
+
+/* ================================================= */
+/* CONTROLS */
+/* ================================================= */
+
+.controls h2 {
+
+    font-size: 20px;
+
+    margin-top: 0;
+
+}
+
+
+.slider-row {
+
+    display: grid;
+
+    grid-template-columns: 100px 1fr 45px;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin: 15px 0;
+
+}
+
+
+.slider-row label {
+
+    font-size: 14px;
+
+}
+
+
+.slider-row input {
+
+    width: 100%;
+
+}
+
+
+.slider-row span {
+
+    text-align: right;
+
+    color: #aaa;
+
+}
+
+
+.checkbox {
+
+    display: block;
+
+    margin: 15px 0;
+
+}
+
+
+/* ================================================= */
+/* BUTTONS */
+/* ================================================= */
+
+button {
+
+    border: none;
+
+    border-radius: 12px;
+
+    padding: 14px;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    background: #333;
+
+    color: white;
+
+}
+
+
+button:active {
+
+    transform: scale(0.98);
+
+}
+
+
+.button-row {
+
+    display: flex;
+
+    gap: 10px;
+
+}
+
+
+.button-row button {
+
+    flex: 1;
+
+}
+
+
+.secondary {
+
+    background: #333;
+
+}
+
+
+/* ================================================= */
+/* DOWNLOAD */
+/* ================================================= */
+
+.download {
+
+    display: block;
+
+    text-align: center;
+
+    margin-top: 12px;
+
+    padding: 14px;
+
+    border-radius: 12px;
+
+    background: #333;
+
+    color: white;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+}
+
+
+/* ================================================= */
+/* PROGRESS */
+/* ================================================= */
+
+.progress {
+
+    width: 100%;
+
+    height: 12px;
+
+    background: #333;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+}
+
+
+#progressBar {
+
+    width: 0%;
+
+    height: 100%;
+
+    background: #777;
+
+    transition: width 0.3s;
+
+}
+
+
+#progressText {
+
+    text-align: center;
+
+    color: #aaa;
+
+}
+
+
+/* ================================================= */
+/* LOADING */
+/* ================================================= */
+
+.loading {
+
+    text-align: center;
+
+    padding: 20px;
+
+}
+
+
+.spinner {
+
+    width: 40px;
+
+    height: 40px;
+
+    margin: auto;
+
+    border: 4px solid #333;
+
+    border-top: 4px solid white;
+
+    border-radius: 50%;
+
+    animation: spin 1s linear infinite;
+
+}
+
+
+@keyframes spin {
+
+    to {
+
+        transform: rotate(360deg);
+
+    }
+
+}
+
+
+/* ================================================= */
+/* UTILITY */
+/* ================================================= */
+
+.hidden {
+
+    display: none !important;
+
+}
+
+
+/* ================================================= */
+/* MOBILE */
+/* ================================================= */
+
+@media (max-width: 600px) {
+
+    .container {
+
+        padding: 15px 10px 30px;
+
+    }
+
+
+    header h1 {
+
+        font-size: 25px;
+
+    }
+
+
+    .preview-area {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .slider-row {
+
+        grid-template-columns: 90px 1fr 40px;
+
+    }
+
+}

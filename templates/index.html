@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Negative → Positive Studio
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+
+        <h1>
+            Negative → Positive
+        </h1>
+
+        <p>
+            Film Negative Converter
+        </p>
+
+    </header>
+
+
+    <!-- ============================================= -->
+    <!-- MODE -->
+    <!-- ============================================= -->
+
+    <div class="tabs">
+
+        <button
+            class="tab active"
+            onclick="showMode('single')"
+        >
+            📷 Single Photo
+        </button>
+
+        <button
+            class="tab"
+            onclick="showMode('batch')"
+        >
+            📁 Batch
+        </button>
+
+    </div>
+
+
+    <!-- ============================================= -->
+    <!-- SINGLE -->
+    <!-- ============================================= -->
+
+    <section
+        id="singleMode"
+        class="mode"
+    >
+
+        <div class="card">
+
+            <label
+                class="upload-area"
+                for="singleImage"
+            >
+
+                <div class="camera-icon">
+                    📷
+                </div>
+
+                <strong>
+                    Take Photo
+                </strong>
+
+                <span>
+                    or choose from gallery
+                </span>
+
+            </label>
+
+            <input
+                type="file"
+                id="singleImage"
+                accept="image/*"
+                capture="environment"
+            >
+
+            <div
+                id="filename"
+                class="filename"
+            >
+                No image selected
+            </div>
+
+        </div>
+
+
+        <!-- ========================================= -->
+        <!-- PREVIEW -->
+        <!-- ========================================= -->
+
+        <div
+            id="previewArea"
+            class="preview-area"
+        >
+
+            <div class="preview-box">
+
+                <h3>
+                    Negative
+                </h3>
+
+                <img
+                    id="negativePreview"
+                    alt="Negative preview"
+                >
+
+            </div>
+
+
+            <div class="preview-box">
+
+                <h3>
+                    Positive
+                </h3>
+
+                <img
+                    id="positivePreview"
+                    alt="Positive preview"
+                >
+
+            </div>
+
+        </div>
+
+
+        <!-- ========================================= -->
+        <!-- CONTROLS -->
+        <!-- ========================================= -->
+
+        <div class="card controls">
+
+            <h2>
+                Adjustments
+            </h2>
+
+            <div class="slider-row">
+
+                <label>
+                    ☀️ Brightness
+                </label>
+
+                <input
+                    type="range"
+                    id="brightness"
+                    min="-100"
+                    max="100"
+                    value="0"
+                >
+
+                <span id="brightnessValue">
+                    0
+                </span>
+
+            </div>
+
+
+            <div class="slider-row">
+
+                <label>
+                    ◐ Contrast
+                </label>
+
+                <input
+                    type="range"
+                    id="contrast"
+                    min="0.5"
+                    max="2"
+                    step="0.05"
+                    value="1"
+                >
+
+                <span id="contrastValue">
+                    1.00
+                </span>
+
+            </div>
+
+
+            <div class="slider-row">
+
+                <label>
+                    🌈 Saturation
+                </label>
+
+                <input
+                    type="range"
+                    id="saturation"
+                    min="0"
+                    max="2"
+                    step="0.05"
+                    value="1"
+                >
+
+                <span id="saturationValue">
+                    1.00
+                </span>
+
+            </div>
+
+
+            <div class="slider-row">
+
+                <label>
+                    🔍 Sharpness
+                </label>
+
+                <input
+                    type="range"
+                    id="sharpness"
+                    min="1"
+                    max="3"
+                    step="0.1"
+                    value="1"
+                >
+
+                <span id="sharpnessValue">
+                    1.0
+                </span>
+
+            </div>
+
+
+            <label class="checkbox">
+
+                <input
+                    type="checkbox"
+                    id="autoEnhance"
+                    checked
+                >
+
+                ✨ Auto Enhance
+
+            </label>
+
+
+            <div class="button-row">
+
+                <button
+                    onclick="convertSingle()"
+                >
+                    ✨ Convert
+                </button>
+
+                <button
+                    class="secondary"
+                    onclick="resetControls()"
+                >
+                    ↻ Reset
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ============================================= -->
+    <!-- BATCH -->
+    <!-- ============================================= -->
+
+    <section
+        id="batchMode"
+        class="mode hidden"
+    >
+
+        <div class="card">
+
+            <label
+                class="upload-area"
+                for="batchImages"
+            >
+
+                <div class="camera-icon">
+                    📁
+                </div>
+
+                <strong>
+                    Select Photos
+                </strong>
+
+                <span>
+                    Choose multiple negative images
+                </span>
+
+            </label>
+
+            <input
+                type="file"
+                id="batchImages"
+                accept="image/*"
+                multiple
+            >
+
+            <div
+                id="batchCount"
+                class="filename"
+            >
+                No images selected
+            </div>
+
+
+            <button
+                onclick="convertBatch()"
+            >
+                ⚡ Convert All
+            </button>
+
+        </div>
+
+
+        <div
+            id="batchProgress"
+            class="card hidden"
+        >
+
+            <h3>
+                Batch Progress
+            </h3>
+
+            <div class="progress">
+
+                <div
+                    id="progressBar"
+                ></div>
+
+            </div>
+
+            <p id="progressText">
+                0 / 0
+            </p>
+
+        </div>
+
+
+        <div
+            id="batchResults"
+            class="card hidden"
+        >
+
+            <h3>
+                Results
+            </h3>
+
+            <div id="resultsList"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ============================================= -->
+    <!-- LOADING -->
+    <!-- ============================================= -->
+
+    <div
+        id="loading"
+        class="loading hidden"
+    >
+
+        <div class="spinner"></div>
+
+        <p>
+            Converting...
+        </p>
+
+    </div>
+
+</div>
+
+
+<script>
+
+let currentImage = null;
+
+
+// =====================================================
+// MODE
+// =====================================================
+
+function showMode(mode) {
+
+    const single =
+        document.getElementById(
+            "singleMode"
+        );
+
+    const batch =
+        document.getElementById(
+            "batchMode"
+        );
+
+    const tabs =
+        document.querySelectorAll(
+            ".tab"
+        );
+
+    if (mode === "single") {
+
+        single.classList.remove(
+            "hidden"
+        );
+
+        batch.classList.add(
+            "hidden"
+        );
+
+        tabs[0].classList.add(
+            "active"
+        );
+
+        tabs[1].classList.remove(
+            "active"
+        );
+
+    }
+    else {
+
+        single.classList.add(
+            "hidden"
+        );
+
+        batch.classList.remove(
+            "hidden"
+        );
+
+        tabs[0].classList.remove(
+            "active"
+        );
+
+        tabs[1].classList.add(
+            "active"
+        );
+
+    }
+
+}
+
+
+// =====================================================
+// FILE SELECT
+// =====================================================
+
+document
+    .getElementById("singleImage")
+    .addEventListener(
+        "change",
+        function () {
+
+            if (
+                this.files.length === 0
+            ) {
+
+                return;
+
+            }
+
+            currentImage =
+                this.files[0];
+
+            document
+                .getElementById(
+                    "filename"
+                )
+                .textContent =
+                currentImage.name;
+
+
+            const url =
+                URL.createObjectURL(
+                    currentImage
+                );
+
+            const preview =
+                document
+                    .getElementById(
+                        "negativePreview"
+                    );
+
+            preview.src =
+                url;
+
+            document
+                .getElementById(
+                    "previewArea"
+                )
+                .style.display =
+                "grid";
+
+        }
+    );
+
+
+// =====================================================
+// BATCH FILES
+// =====================================================
+
+document
+    .getElementById("batchImages")
+    .addEventListener(
+        "change",
+        function () {
+
+            document
+                .getElementById(
+                    "batchCount"
+                )
+                .textContent =
+                this.files.length
+                + " image(s) selected";
+
+        }
+    );
+
+
+// =====================================================
+// SLIDERS
+// =====================================================
+
+const sliders = [
+
+    [
+        "brightness",
+        "brightnessValue"
+    ],
+
+    [
+        "contrast",
+        "contrastValue"
+    ],
+
+    [
+        "saturation",
+        "saturationValue"
+    ],
+
+    [
+        "sharpness",
+        "sharpnessValue"
+    ]
+
+];
+
+
+sliders.forEach(
+    function (item) {
+
+        const slider =
+            document.getElementById(
+                item[0]
+            );
+
+        const value =
+            document.getElementById(
+                item[1]
+            );
+
+        slider.addEventListener(
+            "input",
+            function () {
+
+                value.textContent =
+                    slider.value;
+
+            }
+        );
+
+    }
+);
+
+
+// =====================================================
+// SINGLE CONVERSION
+// =====================================================
+
+async function convertSingle() {
+
+    if (!currentImage) {
+
+        alert(
+            "Please select a negative image first."
+        );
+
+        return;
+
+    }
+
+    const formData =
+        new FormData();
+
+    formData.append(
+        "image",
+        currentImage
+    );
+
+    formData.append(
+        "brightness",
+        document.getElementById(
+            "brightness"
+        ).value
+    );
+
+    formData.append(
+        "contrast",
+        document.getElementById(
+            "contrast"
+        ).value
+    );
+
+    formData.append(
+        "saturation",
+        document.getElementById(
+            "saturation"
+        ).value
+    );
+
+    formData.append(
+        "sharpness",
+        document.getElementById(
+            "sharpness"
+        ).value
+    );
+
+    formData.append(
+        "auto_enhance",
+        document.getElementById(
+            "autoEnhance"
+        ).checked
+    );
+
+
+    showLoading(true);
+
+
+    try {
+
+        const response =
+            await fetch(
+                "/convert",
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
+
+
+        if (!response.ok) {
+
+            const error =
+                await response.json();
+
+            throw new Error(
+                error.error
+            );
+
+        }
+
+
+        const blob =
+            await response.blob();
+
+
+        const url =
+            URL.createObjectURL(
+                blob
+            );
+
+
+        const positive =
+            document.getElementById(
+                "positivePreview"
+            );
+
+        positive.src =
+            url;
+
+
+        positive.onclick =
+            function () {
+
+                window.open(
+                    url,
+                    "_blank"
+                );
+
+            };
+
+
+        showDownloadButton(
+            url
+        );
+
+    }
+    catch (error) {
+
+        alert(
+            "Conversion failed:\n\n"
+            + error.message
+        );
+
+    }
+    finally {
+
+        showLoading(false);
+
+    }
+
+}
+
+
+// =====================================================
+// DOWNLOAD BUTTON
+// =====================================================
+
+function showDownloadButton(url) {
+
+    let button =
+        document.getElementById(
+            "downloadButton"
+        );
+
+
+    if (!button) {
+
+        button =
+            document.createElement(
+                "a"
+            );
+
+        button.id =
+            "downloadButton";
+
+        button.className =
+            "download";
+
+        button.textContent =
+            "💾 Download Positive";
+
+
+        document
+            .getElementById(
+                "positivePreview"
+            )
+            .parentElement
+            .appendChild(
+                button
+            );
+
+    }
+
+
+    button.href =
+        url;
+
+    button.download =
+        "positive.jpg";
+
+}
+
+
+// =====================================================
+// BATCH
+// =====================================================
+
+async function convertBatch() {
+
+    const input =
+        document.getElementById(
+            "batchImages"
+        );
+
+
+    if (
+        input.files.length === 0
+    ) {
+
+        alert(
+            "Please select images first."
+        );
+
+        return;
+
+    }
+
+
+    const formData =
+        new FormData();
+
+
+    for (
+        const file
+        of input.files
+    ) {
+
+        formData.append(
+            "images",
+            file
+        );
+
+    }
+
+
+    formData.append(
+        "brightness",
+        document.getElementById(
+            "brightness"
+        ).value
+    );
+
+    formData.append(
+        "contrast",
+        document.getElementById(
+            "contrast"
+        ).value
+    );
+
+    formData.append(
+        "saturation",
+        document.getElementById(
+            "saturation"
+        ).value
+    );
+
+    formData.append(
+        "sharpness",
+        document.getElementById(
+            "sharpness"
+        ).value
+    );
+
+    formData.append(
+        "auto_enhance",
+        document.getElementById(
+            "autoEnhance"
+        ).checked
+    );
+
+
+    document
+        .getElementById(
+            "batchProgress"
+        )
+        .classList.remove(
+            "hidden"
+        );
+
+
+    document
+        .getElementById(
+            "progressBar"
+        )
+        .style.width =
+        "20%";
+
+
+    try {
+
+        const response =
+            await fetch(
+                "/batch",
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Batch conversion failed."
+            );
+
+        }
+
+
+        const data =
+            await response.json();
+
+
+        document
+            .getElementById(
+                "progressBar"
+            )
+            .style.width =
+            "100%";
+
+
+        document
+            .getElementById(
+                "progressText"
+            )
+            .textContent =
+            "Completed";
+
+
+        const results =
+            document
+                .getElementById(
+                    "resultsList"
+                );
+
+
+        results.innerHTML =
+            "";
+
+
+        data.results.forEach(
+            function (item) {
+
+                const div =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                if (item.success) {
+
+                    div.textContent =
+                        "✅ "
+                        + item.name
+                        + " converted";
+
+                }
+                else {
+
+                    div.textContent =
+                        "❌ "
+                        + item.name
+                        + " failed";
+
+                }
+
+
+                results.appendChild(
+                    div
+                );
+
+            }
+        );
+
+
+        document
+            .getElementById(
+                "batchResults"
+            )
+            .classList.remove(
+                "hidden"
+            );
+
+    }
+    catch (error) {
+
+        alert(
+            error.message
+        );
+
+    }
+
+}
+
+
+// =====================================================
+// RESET
+// =====================================================
+
+function resetControls() {
+
+    document.getElementById(
+        "brightness"
+    ).value = 0;
+
+    document.getElementById(
+        "contrast"
+    ).value = 1;
+
+    document.getElementById(
+        "saturation"
+    ).value = 1;
+
+    document.getElementById(
+        "sharpness"
+    ).value = 1;
+
+
+    document.getElementById(
+        "brightnessValue"
+    ).textContent = "0";
+
+    document.getElementById(
+        "contrastValue"
+    ).textContent = "1";
+
+    document.getElementById(
+        "saturationValue"
+    ).textContent = "1";
+
+    document.getElementById(
+        "sharpnessValue"
+    ).textContent = "1";
+
+
+    document.getElementById(
+        "autoEnhance"
+    ).checked = true;
+
+}
+
+
+// =====================================================
+// LOADING
+// =====================================================
+
+function showLoading(show) {
+
+    const loading =
+        document.getElementById(
+            "loading"
+        );
+
+
+    if (show) {
+
+        loading.classList.remove(
+            "hidden"
+        );
+
+    }
+    else {
+
+        loading.classList.add(
+            "hidden"
+        );
+
+    }
+
+}
+
+</script>
+
+</body>
+
+</html>
