@@ -1,0 +1,5 @@
+
+__pycache__/
+*.pyc
+web_uploads/
+web_outputs/
